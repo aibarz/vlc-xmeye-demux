@@ -184,7 +184,11 @@ static bool probe_xmeye(const uint8_t *p, size_t n, probe_result_t *out)
         if (type == 0xFC || type == 0xFD)
         {
             out->video_records++;
-            if (!out->codec && payload > 0 && i + header < n)
+            /* FD contains inter-frame slices. An AVC slice beginning with
+               0x41 can resemble an HEVC VPS when interpreted without its
+               two-byte NAL header. Confirm the codec on an FC keyframe,
+               where parameter sets are normally present. */
+            if (type == 0xFC && !out->codec && payload > 0 && i + header < n)
             {
                 size_t available = n - (i + header);
                 if (available > payload) available = payload;
