@@ -52,3 +52,11 @@ The t520 currently has no native C toolchain (`gcc`, `clang`, `cl`, `cmake`, `me
 - El HP T520 reproduce NVR_01 AVI con fluidez, pero los `Local_*` 2592x1944/25 fps HEVC exceden su margen de proceso: el reproductor oficial XMEye también reduce notablemente los FPS. Se considera una limitación de rendimiento del T520, no un fallo del formato ni del demux.
 - Baseline validado: `libxmeye_plugin.dll` commit `cd7af35` + compatibilidad AVI commit `8255dc7`.
 - A partir de este punto, cambios de zoom/filtros/UI deben desarrollarse sin alterar esta baseline de demux validada salvo regresión demostrada.
+
+## 2026-12-29 — AVC real en envoltorio XMEye
+
+- Informe local y comprobación de solo lectura confirman FC/FD/F9 en una grabación AVC.
+- Los FD AVC con NAL 0x41 podían confundirse con un VPS HEVC si se ignoraba el segundo byte. El sondeo ahora confirma el códec en FC.
+- DLL Win64 compilada y probada en el T520 con AVC y HEVC. La interfaz de miniaturas de Windows devolvió un bitmap para una copia local AVC.
+- Actualización reversible mediante tools/update-xmeye.ps1. La copia de seguridad y el recibo se guardan bajo ProgramData\XmEyeDemux\Backups.
+- No se publicaron grabaciones privadas.
