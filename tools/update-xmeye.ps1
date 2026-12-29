@@ -30,7 +30,7 @@ if (-not $VlcDirectory) {
     $VlcDirectory=$c | Where-Object { Test-Vlc $_ } | Select-Object -First 1
 }
 if (-not (Test-Vlc $VlcDirectory)) { throw 'Indica -VlcDirectory con la carpeta de VLC x64 que contiene el modulo XMEye.' }
-if (Get-Process vlc,thumb-worker -ErrorAction SilentlyContinue) { throw 'Cierra VLC y espera a que terminen las miniaturas antes de actualizar.' }
+if (Get-Process | Where-Object { $_.ProcessName -in @('vlc','thumb-worker') }) { throw 'Cierra VLC y espera a que terminen las miniaturas antes de actualizar.' }
 $source=if ($RestoreFrom) { $RestoreFrom } else { Join-Path $PSScriptRoot 'libxmeye_plugin.dll' }
 if (-not (Test-Path -LiteralPath $source -PathType Leaf)) { throw 'No se encuentra la DLL de origen.' }
 $dest=Join-Path $VlcDirectory 'plugins\demux\libxmeye_plugin.dll'
